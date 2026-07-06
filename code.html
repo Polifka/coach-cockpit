@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elite Coach | Performance Labs Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-surface": "#2d3133",
+                        "tertiary": "#ab0b1c",
+                        "background": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c6d7",
+                        "secondary-container": "#d0e1fb",
+                        "surface-tint": "#0053db",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-bright": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#54647a",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffecea",
+                        "outline": "#737686",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed": "#ffdad7",
+                        "inverse-primary": "#b4c5ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#191c1e",
+                        "secondary": "#505f76",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-container": "#cf2c30",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "primary-container": "#2563eb",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#00174b",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "stack-lg": "2rem",
+                        "container-max": "1440px",
+                        "margin-edge": "2rem",
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "mono-data": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e0e3e5;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-lg">
+<h1 class="font-display-lg text-display-lg font-bold text-primary">Elite Coach</h1>
+<p class="text-secondary font-body-md">Performance Labs</p>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center px-4 py-3 rounded-lg text-secondary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-lg text-primary font-semibold bg-secondary-container/30 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+<span class="font-body-md">Klienten</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<a class="flex items-center px-4 py-3 rounded-lg text-secondary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-lg text-secondary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+<span class="font-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-gutter ml-[280px] z-40">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Coach-Cockpit</h2>
+<div class="relative ml-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-full w-64 focus:ring-2 focus:ring-primary/20 text-body-md" placeholder="Search athletes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-body-md font-semibold text-on-surface">Coach Marcus</p>
+<p class="text-[11px] text-secondary uppercase tracking-wider">Head Trainer</p>
+</div>
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional studio portrait of a fitness coach in high-performance athletic gear. The lighting is crisp and cinematic, emphasizing a professional and authoritative presence. The background is a clean, neutral grey to maintain a minimalist dashboard aesthetic, reflecting the modern and elite branding of Performance Labs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA9J6xJ_8NiwPmr36XuwdmDTFafUOi3zwEpd9ZpLJZH5OoNZ26GPkcz2gjD4s9wpbyi7JSwTWowFHZ7bAzvtFGxgDyGIEyAoQFhZILShAEfShIseOltbsnACpeYqw6Uf99q5BfH4JUX9zoYj3ML0CnvYiu_KxgIqnWPs52i9UnwtVfix67ejnRT1ZxNAVFfg97_df62vwEftYBMC85RuR6IKoyqUBxEqVW3WQEMMC9qfKKIycAvhZC8g"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] pt-16 min-h-screen">
+<div class="p-gutter max-w-container-max mx-auto">
+<!-- Quick Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<p class="text-secondary font-label-md uppercase mb-2">Avg. KKS Score</p>
+<div class="flex items-end gap-2">
+<span class="text-display-lg font-bold text-on-surface">84.2</span>
+<span class="text-primary font-label-md mb-2">↑ 2.1%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<p class="text-secondary font-label-md uppercase mb-2">Ø Körper-Kompetenz-Score (KKS)</p>
+<div class="flex items-end gap-2">
+<span class="text-display-lg font-bold text-on-surface">7</span>
+<span class="text-tertiary font-label-md mb-2">Needs action</span>
+</div>
+</div>
+</div>
+<!-- Client List Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Klienten-Übersicht</h3>
+<div class="flex gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant rounded-lg font-label-md text-secondary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant rounded-lg font-label-md text-secondary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50"><th class="px-6 py-4 font-label-md text-secondary uppercase border-b border-outline-variant">Name des Klienten</th><th class="px-6 py-4 font-label-md text-secondary uppercase border-b border-outline-variant">Letzter Check-in</th><th class="px-6 py-4 font-label-md text-secondary uppercase border-b border-outline-variant text-right">KKS-Score</th><th class="px-6 py-4 font-label-md text-secondary uppercase border-b border-outline-variant">Hilfebedarf-Signal</th><th class="px-6 py-4 font-label-md text-secondary uppercase border-b border-outline-variant text-right">Actions</th></tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Athlete Row 1: Alarm -->
+<tr class="hover:bg-blue-50/30 transition-colors bg-tertiary-container/5">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A clean, high-resolution portrait of a male professional athlete in his late 20s, looking focused and determined. He is wearing modern, breathable athletic apparel in a muted blue. The lighting is soft and natural, against a minimalist gym background that is slightly out of focus to ensure the dashboard UI remains legible and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGbEGRHdoyStGQPHZfucAJA2XcvucN7AbBhSpYWMH0eGACGjrkJFuo4OkhonpXoF_fZFIn5rJAOO8Rfg2DatlQ78tsMpw7KrxABx6OAZ-pWmdXrV7k9EXX9xQyYUoqKF2UegitSrIChZEE81rrigAKfdIPHOBmqdxsKG6D_ih0YUGm02oNny7ND48rEbcSHTun6KIKrk_LXo_74oql9YmR954kTBjd0htT0yNwX2Cg0V7_6wiHapSwwg"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Alexander Vance</p>
+<p class="text-label-md text-secondary">Pro Marathoner</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-mono-data text-on-surface">Oct 24, 2023</p>
+<p class="text-[11px] text-secondary">08:15 AM</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-mono-data text-headline-sm text-tertiary font-bold">62.4</span>
+<div class="flex items-center text-tertiary">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+<span class="text-[11px] font-semibold">12%</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-error-container text-on-error-container rounded-full"><span class="material-symbols-outlined text-[18px]">warning</span><span class="font-label-md">Alarm: Schmerzmeldung</span></div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Athlete Row 2: Normal -->
+<tr class="hover:bg-blue-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional profile photo of a female fitness enthusiast in high-end yoga attire. She has a confident, bright smile. The photo is set against a bright, airy studio with soft, diffused sunlight coming through large windows, perfectly matching the light-mode, minimalist design of the elite coaching platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgXOIXWR8Gi9FZj9I-DWkUg_Fm2uYJcYqkko-le9uXlBIihH-nJGo-vG8IufesxQ8YvagEQo_WiMRdySmfUQME9w1fu_8t2yFx5vddx6qi9s5zBE0pEXEUFYSgEMi1aakOMHriP72GddbNBGIM2QtDswnT5IcqLMMWlJ7cj9ibEvc4YXRIJNSSs9_t6UjwC6jpiheDsdokGKK1pA1C03pDj5k4QISLZgys3O74hLpdSQGeM1sCSEh_ew"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Elena Rodriguez</p>
+<p class="text-label-md text-secondary">Hyrox Elite</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-mono-data text-on-surface">Oct 26, 2023</p>
+<p class="text-[11px] text-secondary">06:30 AM</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-mono-data text-headline-sm text-primary font-bold">89.1</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span class="text-[11px] font-semibold">4.2%</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container text-secondary rounded-full"><span class="material-symbols-outlined text-[18px]">check_circle</span><span class="font-label-md">Kein Alarm</span></div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Athlete Row 3: Normal -->
+<tr class="hover:bg-blue-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A high-quality studio portrait of a male professional swimmer, looking poised and professional. He is wearing high-performance gear. The aesthetic is clean and corporate-fitness, utilizing a neutral, high-key lighting setup that integrates seamlessly into a high-fidelity SaaS dashboard environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNJ9UtPl5GZbYIjha5QJcWgOulYPeBeGDCModV9XHliWVXHzdIR4TPgql949uK4_VlVtnmQF2RU3I7grdASu9kOG7s5BQSCg1Rk31PRc60GauYbVgWk0K1sJE9uZ9UGi7_o82t32HSftCCIfeo1erIM_Z_mwY96_C7PP_mUlGCwz3l7Lfsikh0oQC0_Yquecjxo2xUBAZuZNJr6cXyNaMKVfNZ-nhragvC3o_dO1hmmYs54BPNUw7o5g"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Julian Chen</p>
+<p class="text-label-md text-secondary">Olympic Pool</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-mono-data text-on-surface">Oct 26, 2023</p>
+<p class="text-[11px] text-secondary">07:45 AM</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-mono-data text-headline-sm text-on-surface font-bold">76.8</span>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[16px]">trending_flat</span>
+<span class="text-[11px] font-semibold">Stable</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container text-secondary rounded-full">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-md">Kein Alarm</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Athlete Row 4: Alarm -->
+<tr class="hover:bg-blue-50/30 transition-colors bg-tertiary-container/5">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional profile picture of a woman in her late 30s who is a high-level triathlete. She looks resilient and focused. The background is a minimalist, modern fitness center with sleek equipment and blue tonal accents, reflecting the high-performance coaching brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiH3eBHYnHKvM66eHmyOhgQMWP_NiXkhoRpgUi6sTlJPC5IoMLwCkNY0e7sWe5DrvY0EXz5CVPTj85-1q83uBhDK0GTqhUG7R6dB5zsZI7-YIGK41hY-DZ3oh7osMx8I4npU1cg0kYRsu56jwXl6KY3LW83k8HHkNrNXEMKrOvUm0TsW2fsVVWGgRol1y4RlEdQlFfX2ovJEZgOR4w1mwYJMfPFvz005UDnU5BcpasZrIsEoxkqSS_-Q"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Sarah Jenkins</p>
+<p class="text-label-md text-secondary">Ironman Athlete</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-mono-data text-on-surface">Oct 25, 2023</p>
+<p class="text-[11px] text-secondary">09:00 PM</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-mono-data text-headline-sm text-tertiary font-bold">54.2</span>
+<div class="flex items-center text-tertiary">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+<span class="text-[11px] font-semibold">24%</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-error-container text-on-error-container rounded-full">
+<span class="material-symbols-outlined text-[18px]">error</span>
+<span class="font-label-md">Alarm: Befinden sinkend</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Athlete Row 5: Normal -->
+<tr class="hover:bg-blue-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A studio portrait of a male professional basketball player in team gear. The lighting is strong and athletic, with high contrast. The clean white background matches the minimalist UI structure of the dashboard, emphasizing professional excellence and elite data tracking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHiAUpRivurhwZv5vv_78Ba4UBCQnv8gQzA43vjysgtTVVmyKzVoFOiKkR0i53ZMwRi95IjaeKJhhIN2tJYoH1VUflBP0A4ESGSKzZG-NYog-G3EZtTIz7fjSfBpcmp0U7Oyu_ZV_WIyHxf0QNcyaJiFqcdmQozLC-qb8e-pvg6GKKxchr8qV94xfyHUFBgD4rf9t1mdJPuZznqfc0N0AQP88tLpCoUh_CzPxUAT5SlH7yC4UWXLVFLA"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Marcus Thorne</p>
+<p class="text-label-md text-secondary">Pro League</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="font-mono-data text-on-surface">Oct 26, 2023</p>
+<p class="text-[11px] text-secondary">10:15 AM</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex flex-col items-end">
+<span class="font-mono-data text-headline-sm text-primary font-bold">94.5</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span class="text-[11px] font-semibold">8.1%</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container text-secondary rounded-full"><span class="material-symbols-outlined text-[18px]">verified</span><span class="font-label-md">Kein Alarm</span></div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="px-6 py-4 border-t border-outline-variant flex justify-between items-center bg-surface-container-low/20">
+<p class="text-label-md text-secondary">Showing 5 of 42 athletes</p>
+<div class="flex gap-2">
+<button class="p-1.5 border border-outline-variant rounded-md text-secondary hover:bg-surface-container-low disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-3 py-1.5 border border-primary bg-primary text-on-primary rounded-md text-label-md">1</button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-md text-label-md hover:bg-surface-container-low">2</button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-md text-label-md hover:bg-surface-container-low">3</button>
+<button class="p-1.5 border border-outline-variant rounded-md text-secondary hover:bg-surface-container-low">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Grid Section Below Table for added high-end feel -->
+</div>
+</main>
+<!-- Micro-interaction JS -->
+<script>
+        // Simple hover lift effect for cards
+        const cards = document.querySelectorAll('.shadow-sm');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.remove('shadow-sm');
+                card.classList.add('shadow-md', '-translate-y-0.5');
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-md', '-translate-y-0.5');
+                card.classList.add('shadow-sm');
+            });
+        });
+    </script>
+</body></html>
